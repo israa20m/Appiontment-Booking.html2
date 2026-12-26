@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حجز مواعيد المناقشة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>مناقشة المشاريع النهائية</h1>
+        <p>نظام حجز مواعيد مناقشة المشاريع</p>
+    </header>
+
+    <main class="container">
+
+        <div class="steps">
+            <span>1. المساق</span>
+            <span>2. المحاضر</span>
+            <span>3. اليوم</span>
+            <span>4. الموعد</span>
+        </div>
+
+        <section id="courseSection">
+            <h2>اختر المساق</h2>
+            <div id="courses" class="cards"></div>
+        </section>
+
+        <section id="teacherSection" hidden>
+            <h2>اختر المحاضر</h2>
+            <div id="teachers" class="cards"></div>
+            <button onclick="goBack('course')">العودة للمساقات</button>
+        </section>
+
+        <section id="daySection" hidden>
+            <h2>اختر يوم المناقشة</h2>
+            <div id="days" class="cards"></div>
+            <button onclick="goBack('teacher')">العودة للمحاضرين</button>
+        </section>
+
+        <section id="timeSection" hidden>
+            <h2>اختر موعد المناقشة</h2>
+            <div id="times" class="cards"></div>
+            <button onclick="goBack('day')">العودة للأيام</button>
+        </section>
+
+        <section id="bookingSection" hidden>
+            <h2>بيانات الطالب</h2>
+
+            <form id="bookingForm">
+
+                <label>الاسم الكامل</label>
+                <input type="text" id="studentName" required>
+
+                <label>الرقم الجامعي</label>
+                <input type="text" id="studentId" required>
+
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="studentEmail" required>
+
+                <label>عنوان المشروع</label>
+                <input type="text" id="projectTitle" required>
+
+                <button type="submit">تأكيد الحجز</button>
+
+            </form>
+        </section>
+
+        <div id="message"></div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
